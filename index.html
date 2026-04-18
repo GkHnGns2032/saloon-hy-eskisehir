@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saloon HY Hair Artist — Eskişehir</title>
+  <meta name="description" content="Eskişehir'in en prestijli saç salonu. Renklendirme, kesim ve stilin sanatsal dokunuşla buluştuğu yer." />
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- CDN -->
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #141414;
+      --accent: #A8748E;
+      --accent-hover: #BE8FA6;
+      --text: #f5f5f5;
+      --muted: #a0a0a0;
+      --font-display: 'Sora', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --section-padding: clamp(5rem, 10vw, 10rem);
+      --container-max: 1200px;
+      --radius: 1rem;
+      --radius-sm: 0.5rem;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    h1 { font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 700; }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 600; }
+    h3 { font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 500; }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; max-width: 100%; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2.25rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    /* Hero'daki tag ve subtitle için güçlendirilmiş görünürlük */
+    .hero .tag {
+      color: #fff;
+      background: rgba(168,116,142,0.25);
+      border: 1px solid rgba(168,116,142,0.5);
+      border-radius: 2rem;
+      padding: 0.35rem 1rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-shadow: none;
+    }
+
+    /* ─── NAVBAR ──────────────────────────────── */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.5rem 0;
+      transition: padding 0.4s ease, background 0.4s ease, backdrop-filter 0.4s ease;
+    }
+    .navbar.scrolled {
+      padding: 1rem 0;
+      background: rgba(10, 10, 10, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(168, 116, 142, 0.15);
+    }
+    .navbar.hidden { transform: translateY(-100%); }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar-logo-img {
+      height: 36px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+      transition: opacity 0.2s;
+    }
+    .navbar-logo-img:hover { opacity: 0.85; }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      list-style: none;
+    }
+    .navbar-links a {
+      font-size: 0.8rem;
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: var(--muted);
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid transparent;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      letter-spacing: 0.02em;
+    }
+    .navbar-links a:hover {
+      color: var(--text);
+      border-color: rgba(168,116,142,0.4);
+      background: rgba(168,116,142,0.07);
+    }
+    .navbar-links a.active {
+      color: var(--accent);
+      border-color: rgba(168,116,142,0.35);
+      background: rgba(168,116,142,0.08);
+    }
+    .navbar-cta { display: flex; align-items: center; gap: 1rem; }
+
+    @media (max-width: 768px) {
+      .navbar-links { display: none; }
+    }
+
+    /* ─── HERO ──────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://static.wixstatic.com/media/d76445_98b69816f8864007b7a7ac10e474f298~mv2.jpg/v1/fill/w_1600,h_900,al_c,q_75,usm_0.66_1.00_0.01,enc_avif,quality_auto/hero.jpg');
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,10,10,0.75) 0%, transparent 65%),
+        linear-gradient(to bottom, var(--bg) 0%, rgba(10,10,10,0.15) 30%, rgba(10,10,10,0.15) 60%, var(--bg) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: var(--section-padding) 0;
+      padding-bottom: clamp(4rem, 8vw, 7rem);
+      max-width: 750px;
+    }
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow-line {
+      width: 40px;
+      height: 1px;
+      background: var(--accent);
+    }
+    .hero h1 {
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 1.3vw, 1.2rem);
+      color: rgba(245, 245, 245, 0.92);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+      text-shadow: 0 1px 12px rgba(0,0,0,0.6);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+      .hero-content {
+        padding-top: clamp(7rem, 20vw, 10rem);
+        padding-bottom: clamp(3rem, 8vw, 5rem);
+      }
+      .hero-eyebrow { margin-bottom: 1rem; }
+      .hero h1 { margin-bottom: 1rem; }
+      .hero-sub { margin-bottom: 1.75rem; font-size: 0.95rem; }
+      .hero-scroll { display: none; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .hero-actions .btn { width: 100%; text-align: center; justify-content: center; }
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: var(--font-display);
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 60px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ─── STATS BAR ─────────────────────────────── */
+    .stats-bar {
+      background: var(--card);
+      border-top: 1px solid rgba(168, 116, 142, 0.15);
+      border-bottom: 1px solid rgba(168, 116, 142, 0.15);
+      padding: 2.5rem 0;
+    }
+    .stats-inner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ─── SERVICES ──────────────────────────────── */
+    .services {
+      padding: var(--section-padding) 0;
+    }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: clamp(3rem, 5vw, 5rem);
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .services-header p {
+      max-width: 360px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    @media (max-width: 900px) {
+      .services-grid { grid-template-columns: 1fr; }
+    }
+    .service-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      background: var(--card);
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+      opacity: 1 !important;
+      cursor: default;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      border-color: rgba(168, 116, 142, 0.4);
+    }
+    .service-card-image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4/3;
+      overflow: hidden;
+    }
+    .service-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-card-image img {
+      transform: scale(1.06);
+    }
+    .service-card-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        transparent 30%,
+        rgba(10,10,10,0.7) 100%
+      );
+    }
+    .service-card-body {
+      padding: 2rem;
+    }
+    .service-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(168, 116, 142, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      color: var(--accent);
+      border: 1px solid rgba(168, 116, 142, 0.2);
+    }
+    .service-card h3 {
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.72;
+    }
+    .service-card-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    /* ─── PHILOSOPHY ────────────────────────────── */
+    .philosophy {
+      padding: var(--section-padding) 0;
+      overflow: hidden;
+    }
+    .philosophy-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .philosophy-inner { grid-template-columns: 1fr; }
+    }
+    .philosophy-image {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+    }
+    .philosophy-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .philosophy-image-accent {
+      position: absolute;
+      bottom: -1px;
+      left: -1px;
+      right: -1px;
+      height: 40%;
+      background: linear-gradient(to top, var(--bg), transparent);
+    }
+    .philosophy-badge {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 1.5rem;
+      background: var(--card);
+      border: 1px solid rgba(168,116,142,0.25);
+      border-radius: var(--radius-sm);
+      padding: 0.875rem 1.25rem;
+    }
+    .philosophy-badge strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .philosophy-badge span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .philosophy-content { }
+    .philosophy-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .philosophy-quote em { color: var(--accent); font-style: italic; }
+    .philosophy-text {
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .philosophy-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── TICKER ────────────────────────────────── */
+    .ticker-wrap {
+      overflow: hidden;
+      background: var(--accent);
+      padding: 0.9rem 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+    .ticker-wrap:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    .ticker-item {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #fff;
+      text-transform: lowercase;
+    }
+    .ticker-sep {
+      color: rgba(255,255,255,0.5);
+      font-size: 0.7rem;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─── BRANCHES ──────────────────────────────── */
+    .branches {
+      padding: var(--section-padding) 0;
+      background: var(--card);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .branches-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: clamp(3rem, 5vw, 4rem);
+    }
+    @media (max-width: 640px) {
+      .branches-grid { grid-template-columns: 1fr; }
+    }
+    .branch-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: border-color 0.3s ease;
+    }
+    .branch-card:hover { border-color: rgba(168,116,142,0.3); }
+    .branch-number {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .branch-card h3 { margin-bottom: 0.75rem; }
+    .branch-card address {
+      font-style: normal;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+    .branch-contact {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .branch-contact a {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .branch-contact a:hover { color: var(--accent); }
+    .branch-contact i { width: 16px; height: 16px; }
+
+    /* ─── CONTACT ───────────────────────────────── */
+    .contact {
+      padding: var(--section-padding) 0;
+      text-align: center;
+    }
+    .contact-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .contact h2 { margin-bottom: 1.25rem; }
+    .contact p {
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+    .contact-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hours-card {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid rgba(168,116,142,0.2);
+      border-radius: var(--radius);
+      padding: 1.75rem 2.5rem;
+      margin: 2rem auto 0;
+      min-width: 340px;
+      text-align: left;
+    }
+    .hours-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.25rem;
+    }
+    .hours-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      gap: 2rem;
+      padding: 0.6rem 0;
+    }
+    .hours-day {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .hours-time {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hours-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+    }
+    @media (max-width: 480px) {
+      .hours-card { min-width: unset; width: 100%; }
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .social-link:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    /* ─── FOOTER ────────────────────────────────── */
+    .footer {
+      background: var(--card);
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 2rem 0;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ─── ABOUT ─────────────────────────────────── */
+    .about {
+      padding: var(--section-padding) 0;
+      background: var(--card);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; }
+    }
+    .about-left h2 { margin-bottom: 1.25rem; }
+    .about-lead {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: rgba(245,245,245,0.85);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    @media (max-width: 480px) {
+      .about-features { grid-template-columns: 1fr; }
+    }
+    .about-feature {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius-sm);
+      padding: 1.4rem 1.25rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .about-feature:hover {
+      border-color: rgba(168,116,142,0.3);
+      transform: translateY(-2px);
+    }
+    .about-feature-icon {
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .about-feature h4 {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .about-feature p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .about-right {
+      position: sticky;
+      top: 6rem;
+    }
+    .about-quote-card {
+      background: var(--bg);
+      border: 1px solid rgba(168,116,142,0.2);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .about-quote-mark {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.4;
+      margin-bottom: -0.75rem;
+      display: block;
+    }
+    .about-quote-text {
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+      font-weight: 500;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .about-stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .about-stat-card {
+      background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .about-stat-card strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .about-stat-card span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ─── TEAM ──────────────────────────────────── */
+    .team {
+      padding: var(--section-padding) 0;
+    }
+    .team-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto clamp(3rem, 5vw, 5rem);
+    }
+    .team-header p {
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 1.25rem;
+    }
+    .team-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .team-card:hover {
+      border-color: rgba(168,116,142,0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .team-avatar {
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--bg);
+    }
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .team-card:hover .team-avatar img {
+      transform: scale(1.05);
+    }
+    .team-card-body {
+      padding: 1.25rem;
+    }
+    .team-name {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .team-role {
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* ─── PRICING ────────────────────────────────── */
+    .pricing {
+      padding: var(--section-padding) 0;
+      background: var(--card);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .pricing-header {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto clamp(3rem, 5vw, 4.5rem);
+    }
+    .pricing-header p {
+      color: var(--muted);
+      margin-top: 1rem;
+      font-size: 1.05rem;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) {
+      .pricing-grid { grid-template-columns: 1fr; }
+    }
+    .pricing-card {
+      background: var(--bg);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: border-color 0.3s ease;
+    }
+    .pricing-card:hover { border-color: rgba(168,116,142,0.3); }
+    .pricing-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(168,116,142,0.1);
+      border: 1px solid rgba(168,116,142,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-card h3 { margin-bottom: 1.25rem; }
+    .pricing-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .pricing-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .pricing-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .pricing-list li span:last-child {
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 600;
+      white-space: nowrap;
+      font-size: 0.85rem;
+    }
+    .pricing-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+    .pricing-cta {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: rgba(168,116,142,0.06);
+      border-radius: var(--radius);
+      border: 1px dashed rgba(168,116,142,0.25);
+      margin-top: 0.5rem;
+    }
+    .pricing-cta p {
+      color: var(--muted);
+      margin: 0.75rem auto 1.75rem;
+      max-width: 420px;
+      font-size: 0.95rem;
+    }
+
+    /* ─── TESTIMONIALS ──────────────────────────── */
+    .testimonials {
+      padding: var(--section-padding) 0;
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testi-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .testi-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+    }
+    .testi-star {
+      color: var(--accent);
+      font-size: 1rem;
+    }
+    .testi-text {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(245,245,245,0.85);
+      flex: 1;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .testi-source {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .testi-google-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+
+    /* ─── REVEAL UTILITY ────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      will-change: transform, opacity;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#" class="navbar-logo">
+        <img src="https://static.wixstatic.com/media/d76445_26771d99eaba4c79bbe15f4edabd1e93~mv2.png" alt="Saloon HY" class="navbar-logo-img" />
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#services">Hizmetler</a></li>
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#ekibimiz">Ekibimiz</a></li>
+        <li><a href="#fiyatlar">Fiyatlar</a></li>
+        <li><a href="#branches">Şubeler</a></li>
+        <li><a href="#yorumlar">Yorumlar</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+      <div class="navbar-cta">
+        <a href="tel:+905345683828" class="btn btn-magnetic">Randevu Al</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg parallax" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="tag">Eskişehir · Hair Artist</span>
+      </div>
+      <h1>
+        Saçın<br />
+        <em>En İyisinin</em><br />
+        Daha İyisi
+      </h1>
+      <p class="hero-sub">
+        Estetik dokunuş, gülümseyen yüzler.<br />
+        Renklendirme, kesim ve stilin sanatı.<br />
+        Eskişehir'in kalbinde iki şubemizle.
+      </p>
+      <div class="hero-actions">
+        <a href="tel:+905345683828" class="btn btn-magnetic">
+          <i data-lucide="phone"></i>
+          Randevu Al
+        </a>
+        <a href="#services" class="btn btn-outline btn-magnetic">Hizmetleri Gör</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Keşfet</span>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-inner stagger-parent">
+        <div class="stat">
+          <span class="stat-num">2</span>
+          <p class="stat-label">Eskişehir Şubesi</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">10+</span>
+          <p class="stat-label">Yıllık Deneyim</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <p class="stat-label">Uzmanlık Alanı</p>
+        </div>
+        <div class="stat">
+          <span class="stat-num">★ 4.8</span>
+          <p class="stat-label">Müşteri Puanı</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="tag">Hizmetlerimiz</span>
+          <h2 class="reveal">Saç Sanatı<br />Üç Alanda</h2>
+        </div>
+        <p class="reveal">Her müşterimizin kendine özgü güzelliğini ön plana çıkarmak için kişiselleştirilmiş yaklaşım uyguluyoruz.</p>
+      </div>
+      <div class="services-grid stagger-parent">
+        <div class="service-card">
+          <div class="service-card-image">
+            <img
+              src="https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=700&h=525&fit=crop&q=80"
+              alt="Renklendirme hizmeti"
+              loading="lazy"
+            />
+            <div class="service-card-image-overlay"></div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">
+              <i data-lucide="droplets" style="width:18px;height:18px;"></i>
+            </div>
+            <h3>Renklendirme</h3>
+            <p>Kök boyama, renk değişimi ve kişisel tercihlerinize göre özelleştirilmiş profesyonel saç renklendirme. Her ton, sizin için tasarlanır.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-image">
+            <img
+              src="https://static.wixstatic.com/media/d76445_571c38e92228421f90bfc8f671dfc330~mv2.jpg"
+              alt="Kesim hizmeti"
+              loading="lazy"
+            />
+            <div class="service-card-image-overlay"></div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">
+              <i data-lucide="scissors" style="width:18px;height:18px;"></i>
+            </div>
+            <h3>Kesim</h3>
+            <p>Yüz şeklinize, mesleğinize ve yaşam tarzınıza uygun anatomik kesimler. Saç ve sakal kesiminde ustalık, her detayda hissedilir.</p>
+          </div>
+        </div>
+        <div class="service-card">
+          <div class="service-card-image">
+            <img
+              src="https://static.wixstatic.com/media/d76445_d8cbad772ff4445395af60fbe3e5f7cc~mv2.jpg"
+              alt="Stil hizmeti"
+              loading="lazy"
+            />
+            <div class="service-card-image-overlay"></div>
+          </div>
+          <div class="service-card-body">
+            <div class="service-icon">
+              <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+            </div>
+            <h3>Stil</h3>
+            <p>Özel günleriniz ve günlük hayatınız için profesyonel saç şekillendirme. Düğünden iş toplantısına, her an en iyi halinizle görünün.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="philosophy" id="philosophy">
+    <div class="container">
+      <div class="philosophy-inner">
+        <div class="philosophy-image reveal">
+          <img
+            src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&h=1000&fit=crop&q=80"
+            alt="Saloon HY iç mekan"
+            loading="lazy"
+          />
+          <div class="philosophy-image-accent"></div>
+          <div class="philosophy-badge">
+            <strong>HY</strong>
+            <span>Hair Artist</span>
+          </div>
+        </div>
+        <div class="philosophy-content reveal">
+          <span class="tag">Felsefemiz</span>
+          <div class="philosophy-divider"></div>
+          <p class="philosophy-quote">
+            "Estetik Dokunuş &<br />
+            <em>Gülümseyen Yüzler</em>"
+          </p>
+          <p class="philosophy-text">
+            Saloon HY'da her müşteri, kendine özgü bir sanat eserine dönüşür. Yılların deneyimi ve sürekli güncellenen tekniklerle, sadece saçınızı değil — kendinize olan güveninizi de yeniliyoruz.
+          </p>
+          <p class="philosophy-text">
+            Capella Park ve Cengiz Topel Caddesi şubelerimizde, profesyonel ekibimiz sizi dinler, analiz eder ve en doğru çözümü sunar. Çünkü en iyisi bize yetmez — en iyisinin daha iyisini sunmak için buradayız.
+          </p>
+          <a href="tel:+905345683828" class="btn btn-magnetic">
+            <i data-lucide="calendar"></i>
+            Hemen Randevu Al
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">#iyisackesenlervardırbirdeeniyileri</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">En İyisinin Daha İyisi</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">#iyisackesenlervardırbirdeeniyileri</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">Saloon HY Hair Artist</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">#iyisackesenlervardırbirdeeniyileri</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">En İyisinin Daha İyisi</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">#iyisackesenlervardırbirdeeniyileri</span>
+      <span class="ticker-sep">✦</span>
+      <span class="ticker-item">Saloon HY Hair Artist</span>
+      <span class="ticker-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="hakkimizda">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-left reveal">
+          <span class="tag">Neden Saloon HY?</span>
+          <h2>Kendinizi Özel<br />Hissettiren Yer</h2>
+          <p class="about-lead">
+            Saloon HY'de kişisel bakımın her alanıyla ilgili uygulamalarla kendinizi gerçekten özel hissedeceksiniz. Sadece bir kuaför değil — size ayrılmış bir deneyim alanı.
+          </p>
+          <div class="about-features stagger-parent">
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <i data-lucide="shield-check" style="width:22px;height:22px;"></i>
+              </div>
+              <h4>Hijyen Standartları</h4>
+              <p>Düzenli dezenfeksiyon ve tek kullanımlık ürünlerle tam güvenli bir bakım ortamı.</p>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <i data-lucide="coffee" style="width:22px;height:22px;"></i>
+              </div>
+              <h4>İkram Servisi</h4>
+              <p>Bakım süreniz boyunca sıcak ve soğuk içeceklerle rahat bir deneyim.</p>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <i data-lucide="users" style="width:22px;height:22px;"></i>
+              </div>
+              <h4>Kafeterya Bölümü</h4>
+              <p>Sevdikleriniz siz hizmet alırken keyifle vakit geçirebileceği özel kafeterya alanı.</p>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">
+                <i data-lucide="crown" style="width:22px;height:22px;"></i>
+              </div>
+              <h4>VIP Alanlar</h4>
+              <p>Kadın ve erkek misafirler için ayrı ayrı tasarlanmış özel VIP salon bölümleri.</p>
+            </div>
+            <div class="about-feature" style="grid-column: span 2;">
+              <div class="about-feature-icon">
+                <i data-lucide="shopping-bag" style="width:22px;height:22px;"></i>
+              </div>
+              <h4>Özel Kozmetik Standı</h4>
+              <p>Salonumuzda kullandığımız ve beğendiğiniz ürünleri satın alabileceğiniz özel kozmetik standımız mevcuttur.</p>
+            </div>
+          </div>
+        </div>
+        <div class="about-right reveal">
+          <div class="about-quote-card">
+            <span class="about-quote-mark">"</span>
+            <p class="about-quote-text">En iyisinin daha iyisini sunmak için buradayız. Her ziyaretiniz, sizi en iyi hissettirecek şekilde tasarlanmıştır.</p>
+          </div>
+          <div class="about-stat-row">
+            <div class="about-stat-card">
+              <strong>2</strong>
+              <span>Şube</span>
+            </div>
+            <div class="about-stat-card">
+              <strong>9</strong>
+              <span>Uzman Kadro</span>
+            </div>
+            <div class="about-stat-card">
+              <strong>VIP</strong>
+              <span>Özel Alan</span>
+            </div>
+            <div class="about-stat-card">
+              <strong>★ 4.8</strong>
+              <span>Müşteri Puanı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="ekibimiz">
+    <div class="container">
+      <div class="team-header reveal">
+        <span class="tag">Ekibimiz</span>
+        <h2>Sanatı Yaratan<br />İsimler</h2>
+        <p>Her biri kendi alanında uzman, tutkulu ve deneyimli saç sanatçılarından oluşan ekibimizle tanışın.</p>
+      </div>
+      <div class="team-grid stagger-parent">
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_89eab2e8d73e47858100818bda1dcdcf~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/3E1A2779%2B_JPG.jpg" alt="Hasan Yılmaz" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Hasan Yılmaz</p>
+            <p class="team-role">Saç Sanatçısı</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_abb21009f8dd4864be74e1ebd3ad318d~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/3E1A2749%2B_JPG.jpg" alt="Kadir Kırbaş" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Kadir Kırbaş</p>
+            <p class="team-role">Saç Tasarımcısı</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_43324a129ca94bcf96271a403e037c89~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/3E1A2706%2B_JPG.jpg" alt="Kürşat Ülgür" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Kürşat Ülgür</p>
+            <p class="team-role">Saç Tasarımcısı</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_32691ff1a38b4bf7b1981b4843539f36~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/cf3b25b5-9f9f-400b-8d89-cd3d576ceb41.jpg" alt="Emre Ertogan" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Emre Ertogan</p>
+            <p class="team-role">Saç Tasarımcısı</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_8d5bf13d601d482eaa64c937280f7e26~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSCF4841_JPG.jpg" alt="Hamdi Paşa Dal" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Hamdi Paşa Dal</p>
+            <p class="team-role">Saç Tasarımcısı</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_2a1b2758df67465e9f1f7fcc9dc57325~mv2.jpg/v1/crop/x_0,y_120,w_613,h_702/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp%20Image%202024-03-22%20at%203_11_edited.jpg" alt="Çiğdem Yılmaz" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Çiğdem Yılmaz</p>
+            <p class="team-role">Kasa Sorumlusu</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_dcc674c85f974b7b9160dd1499576755~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Soude_edited_edited.jpg" alt="Sude Ekim" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Sude Ekim</p>
+            <p class="team-role">Uzman Asistan</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_06da8531d9a94261a1859a2b08082237~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSCF4762_edited.jpg" alt="Irmak Eryılmaz" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Irmak Eryılmaz</p>
+            <p class="team-role">Uzman Asistan</p>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <img src="https://static.wixstatic.com/media/d76445_0b7a7d15d0a042009229560e947605d5~mv2.jpg/v1/fill/w_287,h_329,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/DSCF4784_edited.jpg" alt="Serap Gözel" loading="lazy" />
+          </div>
+          <div class="team-card-body">
+            <p class="team-name">Serap Gözel</p>
+            <p class="team-role">Uzman Asistan</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section class="branches" id="branches">
+    <div class="container">
+      <div class="reveal" style="text-align:center; max-width:560px; margin: 0 auto;">
+        <span class="tag">Şubelerimiz</span>
+        <h2>Eskişehir'in İki<br />Prestijli Noktasında</h2>
+      </div>
+      <div class="branches-grid stagger-parent">
+        <div class="branch-card">
+          <p class="branch-number">Şube 01</p>
+          <h3>Capella Park Şubesi</h3>
+          <address>
+            Büyükdere Mahallesi Akçaağaç Sokak No:4/G<br />
+            Capella Park Odunpazarı / Eskişehir
+          </address>
+          <div class="branch-contact">
+            <a href="tel:+905345683828">
+              <i data-lucide="phone"></i>
+              0534 568 3828
+            </a>
+            <a href="mailto:saloonhy@gmail.com">
+              <i data-lucide="mail"></i>
+              saloonhy@gmail.com
+            </a>
+          </div>
+        </div>
+        <div class="branch-card">
+          <p class="branch-number">Şube 02</p>
+          <h3>Cengiz Topel Caddesi Şubesi</h3>
+          <address>
+            Hoşnudiye Mahallesi Cengiz Topel Caddesi No:31/B<br />
+            Tepebaşı / Eskişehir
+          </address>
+          <div class="branch-contact">
+            <a href="tel:+905345683828">
+              <i data-lucide="phone"></i>
+              0534 568 3828
+            </a>
+            <a href="mailto:saloonhy@gmail.com">
+              <i data-lucide="mail"></i>
+              saloonhy@gmail.com
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing" id="fiyatlar">
+    <div class="container">
+      <div class="pricing-header reveal">
+        <span class="tag">Fiyat Listesi</span>
+        <h2>Hizmet<br />Fiyatlarımız</h2>
+        <p>Kişiye özel uygulamalar için nihai fiyat salonumuzda belirlenir.</p>
+      </div>
+      <div class="pricing-grid stagger-parent">
+        <div class="pricing-card">
+          <div class="pricing-card-icon">
+            <i data-lucide="droplets" style="width:18px;height:18px;"></i>
+          </div>
+          <h3>Renklendirme</h3>
+          <ul class="pricing-list">
+            <li><span>Kök Boyama</span> <span>Fiyat için arayın</span></li>
+            <li><span>Röfle / Balayage</span> <span>Fiyat için arayın</span></li>
+            <li><span>Tam Renk Değişimi</span> <span>Fiyat için arayın</span></li>
+            <li><span>Ombre / Sombre</span> <span>Fiyat için arayın</span></li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-card-icon">
+            <i data-lucide="scissors" style="width:18px;height:18px;"></i>
+          </div>
+          <h3>Kesim</h3>
+          <ul class="pricing-list">
+            <li><span>Saç Kesimi (Kadın)</span> <span>Fiyat için arayın</span></li>
+            <li><span>Saç Kesimi (Erkek)</span> <span>Fiyat için arayın</span></li>
+            <li><span>Sakal Kesimi</span> <span>Fiyat için arayın</span></li>
+            <li><span>Çocuk Kesimi</span> <span>Fiyat için arayın</span></li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-card-icon">
+            <i data-lucide="sparkles" style="width:18px;height:18px;"></i>
+          </div>
+          <h3>Stil</h3>
+          <ul class="pricing-list">
+            <li><span>Fön & Şekillendirme</span> <span>Fiyat için arayın</span></li>
+            <li><span>Keratin Bakım</span> <span>Fiyat için arayın</span></li>
+            <li><span>Özel Gün Stili</span> <span>Fiyat için arayın</span></li>
+            <li><span>Saç Bakım Maskesi</span> <span>Fiyat için arayın</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pricing-cta reveal">
+        <span class="tag">Kişiselleştirilmiş Fiyat</span>
+        <h3 style="font-size:clamp(1.4rem,2.5vw,2rem);margin-bottom:0;">Saçınız için en doğru fiyat,<br/>sizi tanıyarak belirlenir.</h3>
+        <p>Saç yapınıza ve istediğiniz işleme göre fiyat almak için bizi arayın ya da salona uğrayın. İlk görüşme ücretsizdir.</p>
+        <a href="tel:+905345683828" class="btn btn-magnetic">
+          <i data-lucide="phone"></i>
+          Fiyat Bilgisi Al
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="yorumlar">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="tag">Müşteri Yorumları</span>
+        <h2 style="margin-top:1rem;">Onlar Ne Dedi?</h2>
+        <p style="color:var(--muted);margin-top:0.75rem;max-width:480px;margin-left:auto;margin-right:auto;">Gerçek deneyimler, gerçek insanlar.</p>
+      </div>
+      <div class="testimonials-grid stagger-parent">
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <p class="testi-text">"Hasan bey ve Burak beye hayırlı kazançlarının olmasını dilerim. Eskişehir'in gerçek sanatçılarının buluştuğu en değerli noktalardan bir tanesi. İlgi alakanızdan dolayı çok teşekkür ederim, hayırlı olsun."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">İB</div>
+            <div>
+              <div class="testi-name">İsa Bağcı</div>
+              <div class="testi-source">Google Yorumu · ★ 5/5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <p class="testi-text">"Her zaman geldiğim yer, hizmeti ve kalitesi çok iyi. Yabancılık çekmiyorsunuz, ilk defa gelen bile sanki her zaman geliyormuş gibi bir hizmet alıyor. İyi saç kesenler vardır ama daha iyisi için Saloon HY."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">CC</div>
+            <div>
+              <div class="testi-name">Canpolat Candemir</div>
+              <div class="testi-source">Google Yorumu · ★ 5/5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <p class="testi-text">"Saçlarımı ilk defa kendi kuaförüm dışında bir kuaföre emanet ettim ve tabii ki sonuç, sanatkârımız Kürşat Bey sayesinde muazzamdı. İkramları ve güleç yüzleri ile içimizi ısıtıyorlar, bir de başarılı sonuç, daha ne olsun. Sağolsunlar, varolsunlar."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MK</div>
+            <div>
+              <div class="testi-name">Mustafa Korkmaz</div>
+              <div class="testi-source">Google Yorumu · ★ 5/5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <p class="testi-text">"Instagram'da görmüştüm, arkadaşım traş olmaya geldi ben de yanında geldim. Gerçekten hizmet çok güzel, ben de en kısa zamanda gelmeyi düşünüyorum."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">BB</div>
+            <div>
+              <div class="testi-name">Bilal Bayram</div>
+              <div class="testi-source">Google Yorumu · ★ 5/5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <p class="testi-text">"Bu zamana kadar neden gelmedim hissiyatı yaşatan, Eskişehir'de kalitenin, ilginin tek adresi. Şiddetle tavsiye ederim. Bay, bayan en ufak şüphe etmeden deneyimleyin."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">HÇ</div>
+            <div>
+              <div class="testi-name">Hakan Çam</div>
+              <div class="testi-source">Google Yorumu · ★ 5/5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">
+            <span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span>
+          </div>
+          <p class="testi-text">"Bütün ekip çok saygılı, işinde çok iyi ve her şey kaliteli. Müşteriye her türlü ilgi ve alaka gösteriyorlar. Eskişehir'de buradan daha iyisi yok."</p>
+          <div class="testi-author">
+            <div class="testi-avatar">MŞ</div>
+            <div>
+              <div class="testi-name">Mehmet Şen</div>
+              <div class="testi-source">Google Yorumu · ★ 5/5</div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner reveal">
+        <span class="tag">İletişim</span>
+        <h2>Randevunuzu<br />Bugün Alın</h2>
+        <p>
+          Profesyonel ekibimiz sizi bekliyor. Arayın, yazın ya da doğrudan ziyaret edin —<br />
+          en uygun saati birlikte belirleyelim.
+        </p>
+        <div class="contact-actions">
+          <a href="tel:+905345683828" class="btn btn-magnetic">
+            <i data-lucide="phone"></i>
+            0534 568 3828
+          </a>
+          <a href="mailto:saloonhy@gmail.com" class="btn btn-outline btn-magnetic">
+            <i data-lucide="mail"></i>
+            E-posta Gönder
+          </a>
+        </div>
+
+        <!-- Çalışma Saatleri -->
+        <div class="hours-card reveal">
+          <div class="hours-header">
+            <i data-lucide="clock" style="width:18px;height:18px;color:var(--accent);"></i>
+            <span>Çalışma Saatleri</span>
+          </div>
+          <div class="hours-grid">
+            <div class="hours-row">
+              <span class="hours-day">Pzt — Cmt</span>
+              <span class="hours-time">09:00 – 21:00</span>
+            </div>
+            <div class="hours-divider"></div>
+            <div class="hours-row">
+              <span class="hours-day">Pazar</span>
+              <span class="hours-time">12:00 – 18:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/saloonhy/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://www.youtube.com/channel/UCcPrcQSp3LWovM-5iK67w8A" target="_blank" rel="noopener" class="social-link" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+          <a href="https://www.facebook.com/Saloon-HY-596163900582473" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="https://wa.me/905345683828" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <img src="https://static.wixstatic.com/media/d76445_26771d99eaba4c79bbe15f4edabd1e93~mv2.png" alt="Saloon HY" style="height:28px;width:auto;filter:brightness(0) invert(1);opacity:0.7;" />
+      </div>
+      <p class="footer-copy" id="footer-copy"></p>
+    </div>
+  </footer>
+
+  <style>
+    /* ─── PALETTE SWITCHER ─── */
+    .palette-widget {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+    .palette-trigger {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--accent);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .palette-trigger:hover { transform: scale(1.1); background: var(--accent); color: #fff; }
+    .palette-panel {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      min-width: 160px;
+    }
+    .palette-panel.open { display: flex; }
+    .palette-label {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 0;
+    }
+    .palette-options {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .palette-swatch {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .palette-swatch:hover { transform: scale(1.15); }
+    .palette-swatch.active { border-color: #fff; transform: scale(1.15); }
+    .palette-names { margin: 0; }
+    .palette-name {
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+  </style>
+
+  <!-- ─── PALETTE SWITCHER ─────────────────────────── -->
+  <div class="palette-widget" id="paletteWidget">
+    <button class="palette-trigger" id="paletteTrigger" aria-label="Renk paleti değiştir">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+    </button>
+    <div class="palette-panel" id="palettePanel">
+      <p class="palette-label">Renk Paleti</p>
+      <div class="palette-options">
+        <button class="palette-swatch active" data-palette="rose" style="background:#A8748E" title="Rose"></button>
+        <button class="palette-swatch" data-palette="gold" style="background:#C9A070" title="Gold"></button>
+        <button class="palette-swatch" data-palette="sage" style="background:#7A9E8A" title="Sage"></button>
+        <button class="palette-swatch" data-palette="copper" style="background:#B87355" title="Copper"></button>
+        <button class="palette-swatch" data-palette="ivory" style="background:#C8B89A" title="Ivory"></button>
+      </div>
+      <div class="palette-names">
+        <span class="palette-name" id="paletteName">Rose</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ─── Dynamic copyright year
+    document.getElementById('footer-copy').textContent =
+      '© ' + new Date().getFullYear() + ' Saloon HY Hair Artist. Tüm hakları saklıdır.';
+
+    // ─── Lenis smooth scroll
+    const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // ─── GSAP plugins
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ─── Lucide icons
+    try { lucide.createIcons(); } catch(e) {}
+
+    // ─── Navbar behavior
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const current = window.scrollY;
+      if (current > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      if (current > lastScroll && current > 300) {
+        navbar.classList.add('hidden');
+      } else {
+        navbar.classList.remove('hidden');
+      }
+      lastScroll = current;
+    }, { passive: true });
+
+    // ─── Hero parallax
+    gsap.to('#hero-bg', {
+      yPercent: -20,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    // ─── Reveal on scroll
+    gsap.utils.toArray('.reveal').forEach(el => {
+      gsap.to(el, {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 87%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // ─── Staggered children
+    gsap.utils.toArray('.stagger-parent').forEach(parent => {
+      const children = Array.from(parent.children);
+      children.forEach(c => { c.style.opacity = '0'; c.style.transform = 'translateY(40px)'; });
+      gsap.to(children, {
+        opacity: 1,
+        y: 0,
+        duration: 0.7,
+        ease: 'power2.out',
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: parent,
+          start: 'top 82%'
+        }
+      });
+    });
+
+    // ─── Parallax images
+    gsap.utils.toArray('.parallax').forEach(img => {
+      gsap.to(img, {
+        yPercent: -15,
+        scrollTrigger: {
+          trigger: img,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    // ─── Active nav link on scroll
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.navbar-links a');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + entry.target.id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+    sections.forEach(s => observer.observe(s));
+
+    // ─── Palette switcher
+    const palettes = {
+      rose:   { accent: '#A8748E', accentHover: '#BE8FA6', name: 'Rose' },
+      gold:   { accent: '#C9A070', accentHover: '#DDB884', name: 'Gold' },
+      sage:   { accent: '#7A9E8A', accentHover: '#92B8A2', name: 'Sage' },
+      copper: { accent: '#B87355', accentHover: '#CC8B6A', name: 'Copper' },
+      ivory:  { accent: '#C8B89A', accentHover: '#DDD0B8', name: 'Ivory' },
+    };
+    const root = document.documentElement;
+    const paletteTrigger = document.getElementById('paletteTrigger');
+    const palettePanel = document.getElementById('palettePanel');
+    const paletteName = document.getElementById('paletteName');
+
+    paletteTrigger.addEventListener('click', () => {
+      palettePanel.classList.toggle('open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#paletteWidget')) palettePanel.classList.remove('open');
+    });
+    document.querySelectorAll('.palette-swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        const key = swatch.dataset.palette;
+        const p = palettes[key];
+        root.style.setProperty('--accent', p.accent);
+        root.style.setProperty('--accent-hover', p.accentHover);
+        paletteName.textContent = p.name;
+        document.querySelectorAll('.palette-swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+      });
+    });
+
+    // ─── Magnetic buttons
+    document.querySelectorAll('.btn-magnetic').forEach(btn => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: 'power2.out' });
+      });
+      btn.addEventListener('mouseleave', () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
+      });
+    });
+  </script>
+</body>
+</html>
